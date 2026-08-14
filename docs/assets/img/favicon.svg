@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="fav-berg" x1="14" y1="6" x2="50" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#c8f4ff"/>
+      <stop offset=".55" stop-color="#4fd9ff"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(32,24) scale(1.4) translate(-32,-22)">
+    <path d="M30 6 20 16 14 38h12z" fill="url(#fav-berg)" opacity=".68"/>
+    <path d="M30 6 26 38h12z" fill="url(#fav-berg)"/>
+    <path d="M30 6 38 38h12l-6-18z" fill="url(#fav-berg)" opacity=".45"/>
+  </g>
+</svg>

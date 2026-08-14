@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Icebound Interactive logomark">
+  <defs>
+    <linearGradient id="ib-berg" x1="14" y1="6" x2="50" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#c8f4ff"/>
+      <stop offset=".55" stop-color="#4fd9ff"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="ib-refl" x1="32" y1="42" x2="32" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4fd9ff" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M30 6 20 16 14 38h12z" fill="url(#ib-berg)" opacity=".68"/>
+  <path d="M30 6 26 38h12z" fill="url(#ib-berg)"/>
+  <path d="M30 6 38 38h12l-6-18z" fill="url(#ib-berg)" opacity=".45"/>
+  <path d="M41 3l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5z" fill="#eafcff" opacity=".95"/>
+  <path d="M17 42h30L32 56z" fill="url(#ib-refl)"/>
+</svg>
