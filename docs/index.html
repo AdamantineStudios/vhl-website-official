@@ -28,7 +28,7 @@
   <link rel="preload" href="./assets/fonts/space-grotesk-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <script>document.documentElement.classList.add('js');window.__animT=setTimeout(function(){document.documentElement.classList.add('no-anim')},2500);</script>
+  <script>document.documentElement.classList.add('js');window.__animT=setTimeout(function(){document.documentElement.classList.add('no-anim')},2500);try{if(!sessionStorage.getItem('iceboundSeen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('preload')}}catch(e){}</script>
   <link rel="stylesheet" href="./css/main.css">
 
   <script type="application/ld+json">
@@ -59,6 +59,19 @@
 </head>
 
 <body>
+<div id="preloader" aria-hidden="true">
+  <div class="pre-panel pre-top"></div>
+  <div class="pre-panel pre-bot"></div>
+  <div class="pre-core">
+    <svg class="pre-mark" viewBox="0 0 64 64" fill="none" width="96" height="96">
+      <path class="pre-f" d="M30 6 20 16 14 38h12z"/>
+      <path class="pre-f" d="M30 6 26 38h12z"/>
+      <path class="pre-f" d="M30 6 38 38h12l-6-18z"/>
+      <path class="pre-spark" d="M41 3l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5z"/>
+    </svg>
+    <span class="pre-count">0</span>
+  </div>
+</div>
 <div class="grain" aria-hidden="true"></div>
 <div id="scroll-progress" aria-hidden="true"></div>
 

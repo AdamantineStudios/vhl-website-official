@@ -268,19 +268,65 @@
   }
   /* (without ANIM the HTML already contains the final numbers) */
 
+  /* ---------- Preloader (first visit per session) ---------- */
+  var preloading = doc.classList.contains('preload');
+  if (preloading) {
+    try { sessionStorage.setItem('iceboundSeen', '1'); } catch (e) {}
+  }
+  var preEl = document.getElementById('preloader');
+  if (preloading && (!ANIM || !preEl)) {
+    /* animations unavailable — never hold the page hostage */
+    doc.classList.remove('preload');
+    if (preEl) preEl.remove();
+    preloading = false;
+  }
+
   /* ---------- GSAP reveals ---------- */
   if (ANIM) {
     var gsap = window.gsap;
     var ScrollTrigger = window.ScrollTrigger;
 
-    /* Hero intro */
-    var intro = gsap.timeline({ defaults: { ease: 'power4.out' } });
-    intro
-      .to('.hero-title .line', { y: 0, duration: 1.15, stagger: 0.11 }, 0.15)
-      .fromTo('.hero-eyebrow', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.9 }, 0.1)
-      .fromTo('.hero-lead', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.9 }, 0.75)
-      .fromTo('.hero-cta', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.9 }, 0.9)
-      .fromTo('.scroll-cue', { opacity: 0 }, { opacity: 1, duration: 1.2 }, 1.4);
+    /* Hero intro (started by the preloader when it finishes, else now) */
+    function startHeroIntro() {
+      var intro = gsap.timeline({ defaults: { ease: 'power4.out' } });
+      intro
+        .to('.hero-title .line', { y: 0, duration: 1.15, stagger: 0.11 }, 0.15)
+        .fromTo('.hero-eyebrow', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.9 }, 0.1)
+        .fromTo('.hero-lead', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.9 }, 0.75)
+        .fromTo('.hero-cta', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.9 }, 0.9)
+        .fromTo('.scroll-cue', { opacity: 0 }, { opacity: 1, duration: 1.2 }, 1.4);
+    }
+
+    if (preloading) {
+      var counterEl = preEl.querySelector('.pre-count');
+      var facets = preEl.querySelectorAll('.pre-f');
+      facets.forEach(function (path) {
+        var len = path.getTotalLength();
+        path.style.strokeDasharray = len;
+        path.style.strokeDashoffset = len;
+      });
+      var count = { v: 0 };
+      var pre = gsap.timeline({
+        onComplete: function () {
+          preEl.remove();
+          doc.classList.remove('preload');
+          startHeroIntro();
+        }
+      });
+      pre
+        .to(count, {
+          v: 100, duration: 1.05, ease: 'power2.inOut',
+          onUpdate: function () { counterEl.textContent = Math.round(count.v); }
+        }, 0)
+        .to(facets, { strokeDashoffset: 0, duration: 0.85, stagger: 0.1, ease: 'power2.inOut' }, 0)
+        .to(facets, { fill: 'rgba(79,217,255,.8)', duration: 0.3 }, 0.95)
+        .to('.pre-spark', { opacity: 1, duration: 0.2 }, 1.05)
+        .to('.pre-core', { opacity: 0, y: -14, duration: 0.3, ease: 'power2.in' }, 1.3)
+        .to('.pre-top', { yPercent: -101, duration: 0.65, ease: 'power4.inOut' }, 1.45)
+        .to('.pre-bot', { yPercent: 101, duration: 0.65, ease: 'power4.inOut' }, 1.45);
+    } else {
+      startHeroIntro();
+    }
 
     /* Hero content drifts up slightly as you scroll away */
     gsap.to('.hero-inner', {
