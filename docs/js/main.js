@@ -153,6 +153,25 @@
     });
   }
 
+  /* ---------- 3D tilt + light sweep on cards ---------- */
+  if (ANIM && !TOUCH) {
+    document.querySelectorAll('.team-card, .service-card, .stick-tile, .yt-facade').forEach(function (card) {
+      var qry = window.gsap.quickTo(card, 'rotationY', { duration: 0.5, ease: 'power3.out' });
+      var qrx = window.gsap.quickTo(card, 'rotationX', { duration: 0.5, ease: 'power3.out' });
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        var fx = (e.clientX - r.left) / r.width;
+        var fy = (e.clientY - r.top) / r.height;
+        qry((fx - 0.5) * 10);
+        qrx((0.5 - fy) * 8);
+        card.style.setProperty('--shx', (fx * 100) + '%');
+      });
+      card.addEventListener('pointerleave', function () {
+        window.gsap.to(card, { rotationX: 0, rotationY: 0, duration: 0.9, ease: 'elastic.out(1, .5)' });
+      });
+    });
+  }
+
   /* ---------- Videos: play only while on screen ---------- */
   var videos = document.querySelectorAll('.media-tile video');
   if ('IntersectionObserver' in window && videos.length) {
