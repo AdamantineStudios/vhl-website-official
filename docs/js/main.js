@@ -420,6 +420,15 @@
         });
     });
 
+    /* Ghost section numbers drift slower than the page */
+    document.querySelectorAll('.ghost-num').forEach(function (g) {
+      gsap.fromTo(g, { y: 46 }, {
+        y: -46,
+        ease: 'none',
+        scrollTrigger: { trigger: g.closest('section'), start: 'top bottom', end: 'bottom top', scrub: true }
+      });
+    });
+
     /* Process line draws itself */
     var path = document.getElementById('steps-path');
     if (path) {
