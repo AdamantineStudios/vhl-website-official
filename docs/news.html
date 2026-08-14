@@ -2,173 +2,24 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VHL - News</title>
-    <!-- Favicon -->
-    <link rel="icon" href="/vhl-website-official/assets/VHL_favi-DpVGqZN4.png" type="image/x-icon">
-
-    <!-- OpenGraph Metadata for Discord Embed -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://virtualhockeyleague.net">
-    <meta property="og:title" content="Virtual Hockey League">
-    <meta property="og:description" content="Fast-paced sci-fi hockey. Join the future of esports.">
-    <meta property="og:image" content="./public/assets/og_vhl.png">
-    
-    <!-- Twitter Card (optional if you want Twitter sharing too) -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Virtual Hockey League">
-    <meta name="twitter:description" content="Fast-paced sci-fi hockey. Join the future of esports.">
-    <meta name="twitter:image" content="./public/assets/og_vhl.png">
-  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Icebound Interactive</title>
+  <meta http-equiv="refresh" content="0; url=./index.html#work-vhl">
+  <link rel="canonical" href="https://adamantinestudios.github.io/vhl-website-official/">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#03060e">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
   <style>
-    @keyframes glowPulse {
-      0%, 100% { box-shadow: 0 0 10px rgba(34, 211, 238, 0.5); }
-      50% { box-shadow: 0 0 25px rgba(168, 85, 247, 0.9); }
-    }
-    .animate-glow { animation: glowPulse 2.5s infinite ease-in-out; }
-  </style>
-
-    <link href="./dist/output.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
-
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <style>
     body {
-        font-family: 'Orbitron', sans-serif;
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      background: #03060e; color: #f2f7ff;
+      font-family: 'Space Grotesk', system-ui, sans-serif; text-align: center;
     }
-</style>
-  <script type="module" crossorigin src="/vhl-website-official/assets/main-DBdQq-Ct.js"></script>
-  <link rel="stylesheet" crossorigin href="/vhl-website-official/assets/main-DvWIaXt3.css">
+    a { color: #8ae9ff; }
+  </style>
 </head>
-<body class="relative bg-black text-white scroll-smooth">
-
-<!-- Header -->
-<header class="fixed top-0 left-0 w-full z-50 px-6 py-4 flex justify-between items-center bg-black border-b border-gray-800">
-  <div class="text-white text-2xl font-bold">VHL</div>
-
-  <!-- Hamburger Button (Mobile Only) -->
-<div class="md:hidden z-50">
-  <button id="menu-btn" class="text-white focus:outline-none">
-    <svg class="w-8 h-8" id="hamburger-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-      <path id="hamburger-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-        d="M4 6h16M4 12h16M4 18h16"></path>
-    </svg>
-  </button>
-</div>
-
-<!-- Mobile Menu Overlay Background -->
-<div id="overlay" class="hidden fixed inset-0 bg-black/70 backdrop-blur-md z-40 transition-opacity duration-500 md:hidden"></div>
-
-<!-- Mobile Menu (Center floating text) -->
-<div id="mobile-menu" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-0 flex flex-col items-center space-y-10 text-white text-2xl transition-all duration-500 md:hidden z-50">
-  <a href="./index.html#home" class="mobile-link hover:text-fuchsia-400">Home</a>
-  <a href="./index.html#features" class="mobile-link hover:text-fuchsia-400">Features</a>
-  <a href="./index.html#community" class="mobile-link hover:text-fuchsia-400">Community</a>
-  <a href="./index.html#updates" class="mobile-link hover:text-fuchsia-400">Updates</a>
-  <a href="./news.html" class="mobile-link hover:text-fuchsia-400">News</a>
-</div>
-
-  <nav class="hidden md:flex space-x-10 text-white font-semibold text-base">
-    <a href="./index.html#home" class="relative group hover:text-fuchsia-400 transition-all duration-300">
-      <span class="relative z-10">Home</span>
-      <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-gradient-to-r from-fuchsia-400 to-cyan-400 transition-all duration-300 group-hover:w-full"></span>
-    </a>
-    <a href="./index.html#features" class="relative group hover:text-fuchsia-400 transition-all duration-300">
-      <span class="relative z-10">Features</span>
-      <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-gradient-to-r from-fuchsia-400 to-cyan-400 transition-all duration-300 group-hover:w-full"></span>
-    </a>
-    <a href="./index.html#community" class="relative group hover:text-fuchsia-400 transition-all duration-300">
-      <span class="relative z-10">Community</span>
-      <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-gradient-to-r from-fuchsia-400 to-cyan-400 transition-all duration-300 group-hover:w-full"></span>
-    </a>
-    <a href="./index.html#updates" class="relative group hover:text-fuchsia-400 transition-all duration-300">
-      <span class="relative z-10">Updates</span>
-      <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-gradient-to-r from-fuchsia-400 to-cyan-400 transition-all duration-300 group-hover:w-full"></span>
-    </a>
-    <a href="./news.html" class="relative group text-cyan-400">
-      <span class="relative z-10">News</span>
-    </a>
-  </nav>
-</header>
-
-<!-- Main Content -->
-<main class="pt-40 px-6 max-w-5xl mx-auto">
-
-    <!-- Update Section -->
-    <section class="update-entry border-b border-gray-800 pb-12 mb-12">
-        <h2 class="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-purple-400 mb-4">
-          ⚙️ Gameplay Evolution — One-Timers & Goalie Powerplay
-        </h2>
-      
-        <p class="text-lg text-gray-300 mb-6">
-          We're gearing up for the <strong>first-ever full lobby pre-alpha test</strong> on <span class="text-fuchsia-400 font-semibold">9. 5. 2025 at 21:00 CEST</span>! Join us live on stream as we push VHL's gameplay systems to their limits:
-        </p>
-      
-        <!-- Promo Buttons -->
-        <div class="flex flex-wrap gap-4 mb-6">
-          <a href="https://www.twitch.tv/vhlgame" target="_blank" class="px-5 py-2 rounded-lg font-semibold bg-gradient-to-r from-fuchsia-500 to-pink-500 hover:from-fuchsia-600 hover:to-pink-600 animate-glow">
-            🔴 Watch Live on Twitch
-          </a>
-          <a href="https://www.youtube.com/@davidpameten" target="_blank" class="px-5 py-2 rounded-lg font-semibold bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 animate-glow">
-            🎥 Missed it? Catch it on YouTube
-          </a>
-        </div>
-      
-        <div class="text-gray-400 leading-relaxed space-y-6">
-          <div>
-            <h3 class="text-xl font-semibold text-fuchsia-400 mb-2">🆕 One-Timer Rework</h3>
-            <p>We’re reimagining the one-timer to give it more depth, control, and strategic impact:</p>
-            <ul class="list-disc list-inside pl-2">
-              <li><strong><span class="text-pink-400">When you don’t have the puck:</span></strong></li>
-              <ul class="list-disc list-inside pl-6 text-sm">
-                <li>Toggle ON: All movement halts (as if you stopped manually)</li>
-                <li>Only <code>X</code> is usable; right-click and boost are blocked</li>
-                <li>Receiving the puck auto-fires a <strong>150% power shot</strong> toward cursor</li>
-                <li>3s cooldown on toggle</li>
-              </ul>
-              <li><strong><span class="text-cyan-400">When you do have the puck:</span></strong></li>
-              <ul class="list-disc list-inside pl-6 text-sm">
-                <li>Movement halts, actions blocked (except cancel/fake shot or slide-stop)</li>
-                <li>After 2s, it auto-fires a 150% power shot</li>
-                <li>3s cooldown post-toggle</li>
-              </ul>
-            </ul>
-          </div>
-      
-          <div>
-            <h3 class="text-xl font-semibold text-blue-400 mb-2">🧤 Goalie Powerplay Fixes</h3>
-            <p>We’re refining the goalie-to-skater transformation for more fluid control:</p>
-            <ul class="list-disc list-inside pl-2">
-              <li><strong><span class="text-pink-400">Returning to Net:</span></strong> Reactivating ability returns goalie after 3.5s with teleport + transform</li>
-              <li><strong><span class="text-cyan-400">Activating Powerplay:</span></strong> Triggers after 2.0s with effects, no input restriction during switch</li>
-            </ul>
-          </div>
-      
-          <p class="text-gray-300">
-            These changes are aimed at supporting our core philosophy: <strong>fast-paced, precise, high-agency gameplay</strong>. We're keeping the raw feel of VHL, while dialing in the mechanics that matter most.
-          </p>
-        </div>
-      </section>
-      
-  
-  </main>
-
-<!-- Footer -->
-<footer class="bg-black text-gray-400 text-sm mt-24 border-t border-gray-800">
-  <div class="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between">
-    <div class="text-center md:text-left mb-4 md:mb-0">
-      <p class="text-white font-semibold">Virtual Hockey League © 2025</p>
-      <p>Developed by Icebound Interactive s.r.o.</p>
-      <p class="text-xs">Kurzova 2222/16, 155 00 Praha - Stodùlky | IČO: 19890885</p>
-    </div>
-    <div class="flex space-x-4">
-      <a href="#" class="hover:text-white transition">Privacy</a>
-      <a href="#" class="hover:text-white transition">Terms</a>
-      <a href="#" class="hover:text-white transition">Contact</a>
-    </div>
-  </div>
-</footer>
-
+<body>
+  <p>VHL news now lives on the Icebound Interactive site.<br>
+  <a href="./index.html#work-vhl">Continue to iceboundinteractive →</a></p>
 </body>
 </html>
