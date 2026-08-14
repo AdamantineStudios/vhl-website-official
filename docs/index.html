@@ -3,328 +3,370 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Virtual Hockey League</title>
-    <!-- Favicon -->
-  <link rel="icon" href="/vhl-website-official/assets/VHL_favi-DpVGqZN4.png" type="image/x-icon">
+  <title>Icebound Interactive — Game &amp; Web Studio, Prague</title>
+  <meta name="description" content="Icebound Interactive is a Prague studio building Unreal Engine 5 games and high-end interactive websites. Creators of Virtual Hockey League.">
 
-  <!-- OpenGraph Metadata for Discord Embed -->
+  <link rel="canonical" href="https://adamantinestudios.github.io/vhl-website-official/">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://virtualhockeyleague.net">
-  <meta property="og:title" content="Virtual Hockey League">
-  <meta property="og:description" content="Fast-paced sci-fi hockey. Join the future of esports.">
-  <meta property="og:image" content="./public/assets/og_vhl.png">
-
-  <!-- Twitter Card (optional if you want Twitter sharing too) -->
+  <meta property="og:url" content="https://adamantinestudios.github.io/vhl-website-official/">
+  <meta property="og:title" content="Icebound Interactive — Game &amp; Web Studio, Prague">
+  <meta property="og:description" content="Unreal Engine 5 games and high-end interactive websites, built in Prague. Creators of Virtual Hockey League.">
+  <meta property="og:image" content="https://adamantinestudios.github.io/vhl-website-official/assets/img/og-icebound.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Virtual Hockey League">
-  <meta name="twitter:description" content="Fast-paced sci-fi hockey. Join the future of esports.">
-  <meta name="twitter:image" content="https://your-domain.com/assets/vhl-og-image.png">
+  <meta name="twitter:title" content="Icebound Interactive — Game &amp; Web Studio, Prague">
+  <meta name="twitter:description" content="Unreal Engine 5 games and high-end interactive websites, built in Prague.">
+  <meta name="twitter:image" content="https://adamantinestudios.github.io/vhl-website-official/assets/img/og-icebound.png">
 
-  <link href="./dist/output.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#03060e">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png">
 
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preload" href="./assets/fonts/space-grotesk-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <style>
-    body {
-      font-family: 'Orbitron', sans-serif;
-    }
-  </style>
-  <script type="module" crossorigin src="/vhl-website-official/assets/main-DBdQq-Ct.js"></script>
-  <link rel="stylesheet" crossorigin href="/vhl-website-official/assets/main-DvWIaXt3.css">
+  <script>document.documentElement.classList.add('js');window.__animT=setTimeout(function(){document.documentElement.classList.add('no-anim')},2500);</script>
+  <link rel="stylesheet" href="./css/main.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Icebound Interactive s.r.o.",
+    "url": "https://adamantinestudios.github.io/vhl-website-official/",
+    "logo": "https://adamantinestudios.github.io/vhl-website-official/assets/img/apple-touch-icon.png",
+    "email": "t.jerousek@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Kurzova 2222/16",
+      "postalCode": "155 00",
+      "addressLocality": "Praha 13 – Stodůlky",
+      "addressCountry": "CZ"
+    },
+    "sameAs": [
+      "https://discord.gg/bbMmG7mY2d",
+      "https://www.twitch.tv/vhlgame",
+      "https://x.com/VHLGame",
+      "https://www.tiktok.com/@virtualhockey",
+      "https://www.instagram.com/virtualhockey/",
+      "https://www.youtube.com/@davidpameten"
+    ]
+  }
+  </script>
 </head>
 
-<body class="relative bg-black text-white scroll-smooth">
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div id="scroll-progress" aria-hidden="true"></div>
 
-<header class="fixed top-0 left-0 w-full z-50 px-6 py-4 flex justify-between items-center bg-transparent">
-  <div class="text-white text-2xl font-bold">VHL</div>
-
-  <!-- Hamburger Button (Mobile Only) -->
-<div class="md:hidden z-50">
-  <button id="menu-btn" class="text-white focus:outline-none">
-    <svg class="w-8 h-8" id="hamburger-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-      <path id="hamburger-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-        d="M4 6h16M4 12h16M4 18h16"></path>
-    </svg>
-  </button>
-</div>
-
-<!-- Mobile Menu Overlay Background -->
-<div id="overlay" class="hidden fixed inset-0 bg-black/70 backdrop-blur-md z-40 transition-opacity duration-500 md:hidden"></div>
-
-<!-- Mobile Menu (Center floating text) -->
-<div id="mobile-menu" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-0 flex flex-col items-center space-y-10 text-white text-2xl transition-all duration-500 md:hidden z-50">
-  <a href="#home" class="mobile-link hover:text-fuchsia-400">Home</a>
-  <a href="#features" class="mobile-link hover:text-fuchsia-400">Features</a>
-  <a href="#community" class="mobile-link hover:text-fuchsia-400">Community</a>
-  <a href="#updates" class="mobile-link hover:text-fuchsia-400">Updates</a>
-  <a href="news.html" class="mobile-link hover:text-fuchsia-400">News</a>
-</div>
-
-  <!-- Desktop Navigation -->
-  <nav id="menu" class="hidden md:flex space-x-10 text-white font-semibold text-base">
-    <a href="#home" class="nav-link relative group transition-all duration-300">
-      <span class="relative z-10">Home</span>
-      <span class="underline-bar absolute left-0 -bottom-1 w-0 h-0.5 bg-gradient-to-r from-fuchsia-400 to-cyan-400 transition-all duration-300"></span>
-    </a>
-    <a href="#features" class="nav-link relative group transition-all duration-300">
-      <span class="relative z-10">Features</span>
-      <span class="underline-bar absolute left-0 -bottom-1 w-0 h-0.5 bg-gradient-to-r from-fuchsia-400 to-cyan-400 transition-all duration-300"></span>
-    </a>
-    <a href="#community" class="nav-link relative group transition-all duration-300">
-      <span class="relative z-10">Community</span>
-      <span class="underline-bar absolute left-0 -bottom-1 w-0 h-0.5 bg-gradient-to-r from-fuchsia-400 to-cyan-400 transition-all duration-300"></span>
-    </a>
-    <a href="#updates" class="nav-link relative group transition-all duration-300">
-      <span class="relative z-10">Updates</span>
-      <span class="underline-bar absolute left-0 -bottom-1 w-0 h-0.5 bg-gradient-to-r from-fuchsia-400 to-cyan-400 transition-all duration-300"></span>
-    </a>
-    <a href="news.html" class="nav-link relative group transition-all duration-300">
-      <span class="relative z-10">News</span>
-      <span class="underline-bar absolute left-0 -bottom-1 w-0 h-0.5 bg-gradient-to-r from-fuchsia-400 to-cyan-400 transition-all duration-300"></span>
-    </a>
+<header id="site-header">
+  <a class="brand" href="#hero" aria-label="Icebound Interactive — home">
+    <img src="./assets/img/logo-icebound-mark.svg" alt="" width="40" height="40">
+    <span class="brand-text">Icebound<small>Interactive</small></span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a class="nav-link" href="#studio">Studio</a>
+    <a class="nav-link" href="#work">Work</a>
+    <a class="nav-link" href="#services">Services</a>
+    <a class="nav-link" href="#process">Process</a>
+    <a class="nav-cta" href="#contact">Contact</a>
   </nav>
-  </div>
+  <button id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+    <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+  </button>
 </header>
 
-<section id="home" class="relative min-h-screen flex flex-col items-center justify-center text-center overflow-hidden">
-  <div class="absolute inset-0 z-0">
-    <div class="w-full h-full bg-cover bg-center scale-110" style="background-image: url('/vhl-website-official/assets/abstract_ice_bg_landing_page-Bxc4ysxs.jpg');"></div>
-    <div class="absolute inset-0 bg-black bg-opacity-70"></div>
-  </div>
+<div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+  <nav aria-label="Mobile">
+    <a href="#studio">Studio</a>
+    <a href="#work">Work</a>
+    <a href="#services">Services</a>
+    <a href="#process">Process</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div>
 
-  <div class="relative z-10 max-w-2xl">
-    <h1 class="text-5xl md:text-6xl font-extrabold pb-2 tracking-wide bg-gradient-to-r from-white via-fuchsia-400 to-blue-400 text-transparent bg-clip-text pulse-glow">
-      Virtual Hockey League
-    </h1>
-    <p class="text-lg mt-4 mb-8 text-gray-300 drop-shadow">
-      Enter the arena of futuristic multiplayer ice hockey where strategy meets speed.
-    </p>
-    <a href="https://discord.gg/bbMmG7mY2d" target="_blank" rel="noopener noreferrer" class="inline-block px-6 py-3 bg-white text-black hover:bg-fuchsia-400 hover:text-black font-bold text-lg rounded-xl shadow-lg transition-all duration-500 ease-in-out transform hover:scale-105">
-      Join the Revolution
-    </a>
-  </div>
+<main>
 
-  <div id="scroll-arrow" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-30 transition-opacity duration-700 ease-in-out opacity-0 pointer-events-auto">
-    <button id="scroll-to-features" class="focus:outline-none">
-      <div class="animate-bounce-glow text-4xl text-transparent bg-gradient-to-r from-fuchsia-400 to-cyan-400 bg-clip-text drop-shadow-[0_0_10px_rgba(255,255,255,0.6)]">
-        ↓
-      </div>
-    </button>
-  </div>
-</section>
+  <!-- ============ HERO ============ -->
+  <section id="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <canvas id="aurora-canvas" aria-hidden="true"></canvas>
+    <canvas id="mote-canvas" aria-hidden="true"></canvas>
 
-<section id="features" class="relative min-h-screen flex items-center justify-center bg-black text-white pt-16">
-  <!-- Floating Background Animation -->
-  <div class="absolute inset-0 overflow-hidden">
-    <div class="orb orb1"></div>
-    <div class="orb orb2"></div>
-    <div class="orb orb3"></div>
-    <div class="orb orb4"></div>
-    <div class="orb orb5"></div>
-    <div class="orb orb6"></div>
-  </div>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <h2 class="text-4xl font-extrabold text-center mb-12">Game Features</h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-      <div class="group relative bg-gradient-to-b from-gray-900 to-black rounded-2xl p-6 flex flex-col items-center justify-center text-center transition transform hover:scale-105 hover:shadow-lg hover:shadow-cyan-400/50">
-        <div class="text-5xl mb-4">⚡</div>
-        <h3 class="text-xl font-bold mb-2">Blazing Speed</h3>
-        <p class="text-sm text-gray-300">Fastest sci-fi hockey gameplay on ice and beyond.</p>
-      </div>
-      <div class="group relative bg-gradient-to-b from-gray-900 to-black rounded-2xl p-6 flex flex-col items-center justify-center text-center transition transform hover:scale-105 hover:shadow-lg hover:shadow-pink-400/50">
-        <div class="text-5xl mb-4">🧠</div>
-        <h3 class="text-xl font-bold mb-2">Tactical Depth</h3>
-        <p class="text-sm text-gray-300">Master futuristic team plays and strategy arenas.</p>
-      </div>
-      <div class="group relative bg-gradient-to-b from-gray-900 to-black rounded-2xl p-6 flex flex-col items-center justify-center text-center transition transform hover:scale-105 hover:shadow-lg hover:shadow-indigo-400/50">
-        <div class="text-5xl mb-4">🤖</div>
-        <h3 class="text-xl font-bold mb-2">Sci-Fi Gear</h3>
-        <p class="text-sm text-gray-300">Equip your avatar with high-tech sticks, armor and blades.</p>
-      </div>
-      <div class="group relative bg-gradient-to-b from-gray-900 to-black rounded-2xl p-6 flex flex-col items-center justify-center text-center transition transform hover:scale-105 hover:shadow-lg hover:shadow-purple-400/50">
-        <div class="text-5xl mb-4">🏆</div>
-        <h3 class="text-xl font-bold mb-2">Esports Ready</h3>
-        <p class="text-sm text-gray-300">Rank up in leagues, tournaments, and become a legend.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== -->
-<!-- COMMUNITY SECTION -->
-<section id="community" class="relative min-h-screen flex flex-col items-center justify-center text-center bg-black text-white py-16 px-4 overflow-hidden">
-
-
-    <!-- Community Content Layer -->
-    <div class="relative z-10">
-      <h2 class="text-4xl font-extrabold mb-6 bg-gradient-to-r from-fuchsia-400 via-cyan-400 to-blue-400 text-transparent bg-clip-text">
-        Join Our Community
-      </h2>
-  
-      <p class="max-w-2xl mx-auto text-gray-300 mb-10">
-        Follow us on your favorite platform. Be part of the future of sci-fi hockey!
-      </p>
-
-  <!-- Particle Background Layer -->
-  <div class="absolute inset-0 z-0 pointer-events-none">
-    <div class="relative w-full h-full">
-      <div class="particle" style="animation-duration: 80s;"></div>
-      <div class="particle" style="animation-duration: 60s;"></div>
-      <div class="particle" style="animation-duration: 100s;"></div>
-      <div class="particle" style="animation-duration: 70s;"></div>
-      <div class="particle" style="animation-duration: 90s;"></div>
-      <div class="particle" style="animation-duration: 120s;"></div>
-    </div>
-  </div>
-
-  <div class="flex flex-wrap justify-center items-center gap-6 mt-8">
-    <!-- Discord -->
-    <a href="https://discord.gg/bbMmG7mY2d" target="_blank"
-       class="transition-all duration-300 transform hover:scale-110 hover:rotate-2">
-      <img src="./assets/icons/discord.svg" alt="Discord" class="w-12 h-12 object-contain hover:drop-shadow-[0_0_20px_rgba(114,137,218,0.7)]">
-    </a>
-  
-    <!-- YouTube -->
-    <a href="https://www.youtube.com/@davidpameten" target="_blank"
-       class="transition-all duration-300 transform hover:scale-110 hover:rotate-2">
-      <img src="./assets/icons/youtube.svg" alt="YouTube" class="w-12 h-12 object-contain hover:drop-shadow-[0_0_20px_rgba(255,0,0,0.7)]">
-    </a>
-  
-    <!-- Twitch -->
-    <a href="https://www.twitch.tv/vhlgame" target="_blank"
-       class="transition-all duration-300 transform hover:scale-110 hover:rotate-2">
-      <img src="./assets/icons/twitch.svg" alt="Twitch" class="w-12 h-12 object-contain hover:drop-shadow-[0_0_20px_rgba(145,70,255,0.7)]">
-    </a>
-  
-    <!-- X (Twitter) -->
-    <a href="https://x.com/VHLGame" target="_blank"
-       class="transition-all duration-300 transform hover:scale-110 hover:rotate-2">
-      <img src="./assets/icons/x.svg" alt="X" class="w-12 h-12 object-contain hover:drop-shadow-[0_0_20px_rgba(255,255,255,0.7)]">
-    </a>
-  
-    <!-- TikTok -->
-    <a href="https://www.tiktok.com/@virtualhockey" target="_blank"
-       class="transition-all duration-300 transform hover:scale-110 hover:rotate-2">
-      <img src="./assets/icons/tiktok.svg" alt="TikTok" class="w-12 h-12 object-contain hover:drop-shadow-[0_0_30px_rgba(0,242,234,0.7)]">
-    </a>
-  
-    <!-- Instagram -->
-    <a href="https://www.instagram.com/virtualhockey/" target="_blank"
-      class="transition-all duration-300 transform hover:scale-110 hover:rotate-2">
-      <img src="./assets/icons/instagram.svg" alt="Instagram"
-      class="w-12 h-12 object-contain hover:drop-shadow-[0_0_30px_rgba(225,48,108,1)] hover:drop-shadow-[0_0_60px_rgba(225,48,108,0.6)]">
-    </a>
-  </div>
-</section>
-
-<section id="updates" class="relative bg-black text-white py-24 px-6 md:px-12 overflow-hidden">
-  <div class="text-center mb-16">
-    <h2 class="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-purple-400 to-cyan-400 text-transparent bg-clip-text pulse-glow">
-      Development Timeline
-    </h2>
-    <p class="mt-4 text-gray-300 max-w-2xl mx-auto">
-      Follow our journey from scrappy prototypes to a polished sci-fi hockey experience. Each milestone brings us closer to esports.
-    </p>
-     <!-- Breathing Button -->
-     <a href="news.html"
-      class="inline-block mt-8 px-6 py-2 rounded-lg font-semibold bg-gradient-to-r from-purple-500 to-cyan-500 transition shadow-lg animate-glow">
-        Check out our latest updates & events →
-    </a>
-  </div>
-
-  <div class="relative ml-8 md:ml-20">
-    <div class="absolute left-0 top-0 bottom-0 w-1 bg-gray-700 opacity-30 transition-opacity duration-700 timeline-gradient"></div>
-
-    <!-- Entry 1 -->
-    <div class="timeline-entry opacity-30 grayscale relative mb-20 pl-12 transition-all duration-700" data-color="#a855f7">
-      <div class="absolute -left-8 top-0 text-fuchsia-400 text-xl arrow">➤</div>
-        <h3 class="text-xl font-bold mb-2 bg-gradient-to-r from-fuchsia-400 to-cyan-400 text-transparent bg-clip-text drop-shadow-[0_0_6px_rgba(255,255,255,0.2)]">
-          20.8.2022 - Transition to Unreal Engine 5
-        </h3>
-      <p class="text-gray-400 mb-4">We moved from Unity to Unreal Engine 5 and implemented first player dribbling and skating in a test arena.</p>
-      <img src="./assets/DribblingGifVid.gif" class="rounded-xl shadow-lg w-full max-w-xl">
-      <p class="text-gray-400 mt-6 mb-4">After initial experimentation in Unity, we made a foundational shift to Unreal Engine 5. This opened the doors for high-fidelity 
-        visuals and advanced systems. Our first milestone in UE5 was achieving basic skating, dribbling, and responsive player animation inside a test arena.</p>
-    </div>
-
-    <!-- Entry 2 -->
-    <div class="timeline-entry opacity-30 grayscale relative mb-20 pl-12 transition-all duration-700 " data-color="#22d3ee">
-      <div class="absolute -left-8 top-0 text-cyan-400 text-xl arrow">➤</div>
-        <h3 class="text-xl font-bold mb-2 bg-gradient-to-r from-cyan-400 to-blue-400 text-transparent bg-clip-text drop-shadow-[0_0_6px_rgba(255,255,255,0.2)]">
-          8.8.2022 - Ice Rink Modeling
-        </h3>
-      <p class="text-gray-400 mb-4">Created full-sized sci-fi ice hockey rink with textures and integrated it into the engine with player navmesh.</p>
-      <img src="./assets/Rink_VHL.png" class="rounded-xl shadow-lg w-full max-w-xl">
-      <p class="text-gray-400 mt-6 mb-4">We developed our first full-size futuristic ice hockey rink using modular design and integrated navigation meshes. 
-        The arena includes dynamic lighting and sci-fi accents, setting the stage for our distinct visual identity and future multiplayer scaling.</p>
-    </div>
-
-    <!-- Entry 3 -->
-    <div class="timeline-entry timeline-entry opacity-30 grayscale relative mb-20 pl-12 transition-all duration-700" data-color="#3b82f6">
-      <div class="absolute -left-8 top-0 text-blue-400 text-xl arrow">➤</div>
-        <h3 class="text-xl font-bold mb-2 bg-gradient-to-r from-blue-400 to-green-400 text-transparent bg-clip-text drop-shadow-[0_0_6px_rgba(255,255,255,0.2)]">
-          15.9.2023 - UI + Gear Models
-        </h3>
-      <p class="text-gray-400 mb-4">Introduced animated menus and unique hockey stick models with glowing circuit patterns.</p>
-      <div class="flex flex-wrap gap-4">
-        <img src="./assets/VHL_Blue_Stick.png" alt="Blue Stick" class="w-96 rounded-xl shadow-lg">
-        <video class="w-full max-w-md rounded-xl shadow-xl" autoplay muted loop playsinline>
-          <source src="./assets/Menus_Preview_1.mp4" type="video/mp4">
-        </video>
-        <p class="text-gray-400 mt-6 mb-4">To improve player experience, we added early animated menu systems and introduced stylized hockey sticks with glowing circuit designs. 
-          These elements signaled our commitment to merging gameplay with sleek, high-tech aesthetics.</p>
+    <div class="hero-inner">
+      <p class="eyebrow hero-eyebrow">Prague&nbsp;·&nbsp;Games&nbsp;·&nbsp;Web</p>
+      <h1 class="hero-title">
+        <span class="line-mask"><span class="line">We freeze <span class="grad">light</span></span></span>
+        <span class="line-mask"><span class="line">into playable</span></span>
+        <span class="line-mask"><span class="line"><span class="grad">worlds.</span></span></span>
+      </h1>
+      <p class="hero-lead">Icebound Interactive is a Prague studio crafting Unreal Engine&nbsp;5 games and high-end interactive websites. Small team. Sharp tools. Zero corporate frost.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary magnetic" href="#work">See our work</a>
+        <a class="btn btn-ghost magnetic" href="mailto:t.jerousek@gmail.com?subject=Project%20inquiry">Start a project</a>
       </div>
     </div>
 
-    <!-- Entry 4 -->
-    <div class="timeline-entry timeline-entry opacity-30 grayscale relative mb-20 pl-12 transition-all duration-700" data-color="#22c55e">
-      <div class="absolute -left-8 top-0 text-green-400 text-xl arrow">➤</div>
-        <h3 class="text-xl font-bold mb-2 bg-gradient-to-r from-green-400 to-pink-400 text-transparent bg-clip-text drop-shadow-[0_0_6px_rgba(255,255,255,0.2)]">
-          22.9.2024 - First Multiplayer Session
-        </h3>
-      <p class="text-gray-400">Multiple players connected and skated together on rink for the first time — from local test to LAN session.</p>
-      <video class="w-full max-w-xl mt-4 rounded-xl shadow-lg" autoplay muted loop playsinline>
-        <source src="./assets/VHL_Multiplayer.mp4" type="video/mp4">
-      </video>
-      <p class="text-gray-400 mt-6 mb-4">Our first successful multiplayer session allowed multiple players to connect and skate in the same environment. 
-        This marked a huge step toward scalable online sessions and brought the core competitive experience to life.</p>
-    </div>
+    <div class="scroll-cue" aria-hidden="true"><span></span></div>
+  </section>
 
-    <!-- Entry 5 -->
-    <div class="timeline-entry timeline-entry opacity-30 grayscale relative mb-20 pl-12 transition-all duration-700" data-color="#ec4899">
-      <div class="absolute -left-8 top-0 text-pink-400 text-xl arrow">➤</div>
-        <h3 class="text-xl font-bold mb-2 bg-gradient-to-r from-pink-400 to-fuchsia-500 text-transparent bg-clip-text drop-shadow-[0_0_6px_rgba(255,255,255,0.2)]">
-          23.4.2025 - Visual Effects Rework
-        </h3>
-      <p class="text-gray-400 mb-4">Major graphical overhaul with post-processing, VFX, glow enhancements, and UI improvements.</p>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 justify-items-center">
-        <iframe class="w-full max-w-xl h-64 rounded-xl shadow-md" src="https://www.youtube.com/embed/yemWX9ffHKg?autoplay=1&mute=1&loop=1&playlist=yemWX9ffHKg" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-      
-        <iframe class="w-full max-w-xl h-64 rounded-xl shadow-md" src="https://www.youtube.com/embed/jINsPqz9rkU?autoplay=1&mute=1&loop=1&playlist=jINsPqz9rkU" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-      
-        <iframe class="w-full max-w-xl h-64 rounded-xl shadow-md md:col-span-2" src="https://www.youtube.com/embed/YphdhAiHtRs?autoplay=1&mute=1&loop=1&playlist=YphdhAiHtRs" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-      </div>
-      <p class="text-gray-400 mt-6 mb-4">With the foundation stable, we focused on refining the experience. This included improved lighting, new VFX for movement and impact, 
-        cleaner UI transitions, and polish passes that pushed the project closer to our sci-fi esports vision.</p>
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Unreal Engine 5 <i>✦</i> Multiplayer <i>✦</i> Realtime 3D <i>✦</i> WebGL <i>✦</i> Game Design <i>✦</i> Creative Web <i>✦</i> VFX &amp; Shaders <i>✦</i> Prague, CZ <i>✦</i> </span><span>Unreal Engine 5 <i>✦</i> Multiplayer <i>✦</i> Realtime 3D <i>✦</i> WebGL <i>✦</i> Game Design <i>✦</i> Creative Web <i>✦</i> VFX &amp; Shaders <i>✦</i> Prague, CZ <i>✦</i> </span>
     </div>
   </div>
-</section>
 
-<footer class="bg-black text-gray-400 text-sm mt-24 border-t border-gray-800">
-  <div class="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between">
-    <div class="text-center md:text-left mb-4 md:mb-0">
-      <p class="text-white font-semibold">Virtual Hockey League © 2025</p>
-      <p>Developed by Icebound Interactive s.r.o.</p>
-      <p class="text-xs">Kurzova 2222/16, 155 00 Praha - Stodůlky | IČO: 19890885</p>
+  <!-- ============ STUDIO ============ -->
+  <section id="studio" class="section">
+    <div class="container studio-grid">
+      <div class="studio-visual" data-reveal>
+        <figure class="studio-card glass">
+          <div class="studio-card-ice" data-parallax></div>
+          <svg class="studio-card-lines" viewBox="0 0 300 420" fill="none" aria-hidden="true">
+            <path d="M40 380 150 60l110 320" stroke="rgba(138,233,255,.25)" stroke-width="1"/>
+            <path d="M150 60 96 380M150 60l68 320" stroke="rgba(138,233,255,.14)" stroke-width="1"/>
+            <path d="M40 380h220" stroke="rgba(167,139,250,.25)" stroke-width="1"/>
+            <path d="M150 60l14-26" stroke="rgba(234,252,255,.6)" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <img class="studio-card-mark" src="./assets/img/logo-icebound-mark.svg" alt="" width="72" height="72">
+          <figcaption>Ledová tříšť / crushed ice — our texture, literally.</figcaption>
+        </figure>
+      </div>
+      <div class="studio-copy">
+        <p class="eyebrow" data-reveal>The studio</p>
+        <h2 class="h2" data-reveal-mask><span class="mask-inner">Not an agency.<br>A crew.</span></h2>
+        <p class="lead" data-reveal>Icebound Interactive is an independent studio from Prague. We spent three years building <span class="grad">Virtual Hockey League</span> — a multiplayer sci-fi hockey game in Unreal Engine&nbsp;5 — and we bring that same engine-room energy to the web: hand-written code, realtime graphics, obsessive polish.</p>
+        <p data-reveal>We don't do decks about decks. We prototype fast, playtest in public, and ship things that glow in the dark.</p>
+        <ul class="chips" data-reveal-group>
+          <li data-reveal>Founded 2023 · Praha</li>
+          <li data-reveal>Flagship: VHL (in development)</li>
+          <li data-reveal>Games + Web, all in-house</li>
+        </ul>
+      </div>
     </div>
-    <div class="flex space-x-4">
-      <a href="#" class="hover:text-white transition">Privacy</a>
-      <a href="#" class="hover:text-white transition">Terms</a>
-      <a href="#" class="hover:text-white transition">Contact</a>
+  </section>
+
+  <!-- ============ WORK ============ -->
+  <section id="work" class="section">
+    <div class="container">
+      <p class="eyebrow" data-reveal>Selected work</p>
+      <h2 class="h2" data-reveal-mask><span class="mask-inner">Built on ice.</span></h2>
+
+      <article id="work-vhl" class="work-card glass" data-reveal>
+        <header class="work-head">
+          <img class="work-logo" src="./assets/img/vhl-logo-256.png" alt="Virtual Hockey League logo" width="72" height="72">
+          <div>
+            <h3>Virtual Hockey League</h3>
+            <ul class="chips chips-tight">
+              <li>UE5</li><li>Multiplayer</li><li>In development</li>
+            </ul>
+          </div>
+        </header>
+        <p class="work-copy">Fast, physical, five-a-side sci-fi hockey. VHL is our own IP: gameplay systems, netcode, VFX, UI and art built entirely in-house in Unreal Engine&nbsp;5. From the first dribble prototype in 2022 to full-lobby pre-alpha tests streamed live on Twitch in 2025 — this is the game we always wanted to play.</p>
+
+        <div class="media-grid">
+          <figure class="media-tile tile-wide">
+            <video src="./assets/video/vhl-multiplayer.mp4" poster="./assets/img/poster-multiplayer.webp" preload="none" muted loop playsinline></video>
+            <figcaption>First online sessions</figcaption>
+          </figure>
+          <figure class="media-tile">
+            <video src="./assets/video/vhl-menus.mp4" poster="./assets/img/poster-menus.webp" preload="none" muted loop playsinline></video>
+            <figcaption>In-game menus</figcaption>
+          </figure>
+          <figure class="media-tile">
+            <video src="./assets/video/vhl-party.mp4" poster="./assets/img/poster-party.webp" preload="none" muted loop playsinline></video>
+            <figcaption>Party mode</figcaption>
+          </figure>
+          <figure class="media-tile stick-tile" tabindex="0">
+            <img class="stick stick-blue" src="./assets/img/vhl-stick-blue-1280.webp" alt="VHL hockey stick with glowing blue circuit lines" loading="lazy" width="1280" height="720">
+            <img class="stick stick-red" src="./assets/img/vhl-stick-red-1280.webp" alt="VHL hockey stick with glowing red circuit lines" loading="lazy" width="1280" height="720">
+            <figcaption>Gear that glows — hover</figcaption>
+          </figure>
+        </div>
+
+        <div class="yt-row">
+          <a class="yt-facade" href="https://www.youtube.com/watch?v=yemWX9ffHKg" target="_blank" rel="noopener" data-yt="yemWX9ffHKg">
+            <img src="https://i.ytimg.com/vi/yemWX9ffHKg/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
+            <span class="yt-play" aria-hidden="true"></span>
+            <span class="yt-title">VFX rework — gameplay</span>
+          </a>
+          <a class="yt-facade" href="https://www.youtube.com/watch?v=jINsPqz9rkU" target="_blank" rel="noopener" data-yt="jINsPqz9rkU">
+            <img src="https://i.ytimg.com/vi/jINsPqz9rkU/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
+            <span class="yt-play" aria-hidden="true"></span>
+            <span class="yt-title">VFX rework — impact &amp; glow</span>
+          </a>
+          <a class="yt-facade" href="https://www.youtube.com/watch?v=YphdhAiHtRs" target="_blank" rel="noopener" data-yt="YphdhAiHtRs">
+            <img src="https://i.ytimg.com/vi/YphdhAiHtRs/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
+            <span class="yt-play" aria-hidden="true"></span>
+            <span class="yt-title">VFX rework — arena pass</span>
+          </a>
+        </div>
+
+        <figure class="milestones">
+          <img src="./assets/img/vhl-rink-1200.webp" alt="Sci-fi ice rink model" loading="lazy" width="1200" height="581">
+          <figcaption><span class="grad">2022 → today.</span> From a grey-box dribble test to a lit, skated, streamed arena.</figcaption>
+        </figure>
+
+        <footer class="work-foot">
+          <div class="social-row">
+            <a href="https://discord.gg/bbMmG7mY2d" target="_blank" rel="noopener" aria-label="VHL Discord"><img src="./assets/icons/discord.svg" alt="" width="22" height="22"></a>
+            <a href="https://www.twitch.tv/vhlgame" target="_blank" rel="noopener" aria-label="VHL on Twitch"><img src="./assets/icons/twitch.svg" alt="" width="22" height="22"></a>
+            <a href="https://x.com/VHLGame" target="_blank" rel="noopener" aria-label="VHL on X"><img src="./assets/icons/x.svg" alt="" width="22" height="22"></a>
+            <a href="https://www.tiktok.com/@virtualhockey" target="_blank" rel="noopener" aria-label="VHL on TikTok"><img src="./assets/icons/tiktok.svg" alt="" width="22" height="22"></a>
+            <a href="https://www.instagram.com/virtualhockey/" target="_blank" rel="noopener" aria-label="VHL on Instagram"><img src="./assets/icons/instagram.svg" alt="" width="22" height="22"></a>
+            <a href="https://www.youtube.com/@davidpameten" target="_blank" rel="noopener" aria-label="VHL on YouTube"><img src="./assets/icons/youtube.svg" alt="" width="22" height="22"></a>
+          </div>
+          <a class="btn btn-primary btn-sm magnetic" href="https://discord.gg/bbMmG7mY2d" target="_blank" rel="noopener">Join the playtests on Discord</a>
+        </footer>
+      </article>
+
+      <article id="work-web" class="work-card glass glow-card work-web" data-reveal>
+        <h3>Exhibit A: this website.</h3>
+        <p class="work-copy">Websites, engineered like games. You're looking at the demo: hand-written HTML, CSS and WebGL — the aurora above is a live fragment shader, not a video. No frameworks, no templates, no cookie banners. This is the baseline we ship to clients.</p>
+        <footer class="work-foot">
+          <span class="fps" id="fps-readout" aria-hidden="true">·· fps</span>
+          <a class="text-link" href="https://github.com/AdamantineStudios/vhl-website-official" target="_blank" rel="noopener">Read the source ↗</a>
+        </footer>
+      </article>
     </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section id="services" class="section">
+    <div class="container">
+      <p class="eyebrow" data-reveal>What we do</p>
+      <h2 class="h2" data-reveal-mask><span class="mask-inner">Two crafts.<br>One temperature.</span></h2>
+      <div class="services-grid" data-reveal-group>
+        <article class="service-card glass glow-card" data-reveal>
+          <svg class="service-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M10 30 16 14h16l6 16" stroke="url(#svc-g1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 30a6 6 0 1 0 8 6l1-4h10l1 4a6 6 0 1 0 8-6" stroke="url(#svc-g1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M19 21h6M22 18v6" stroke="#8ae9ff" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="31" cy="21" r="1.6" fill="#f472d0"/><circle cx="35" cy="24" r="1.6" fill="#a78bfa"/>
+            <defs><linearGradient id="svc-g1" x1="10" y1="14" x2="42" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#4fd9ff"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+          </svg>
+          <h3>Game Development</h3>
+          <p>Full-cycle Unreal Engine&nbsp;5 production: prototyping, gameplay and multiplayer systems, netcode, VFX, UI and live playtesting. We build vertical slices that feel like games, not tech demos.</p>
+        </article>
+        <article class="service-card glass glow-card" data-reveal>
+          <svg class="service-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <rect x="8" y="10" width="32" height="26" rx="3" stroke="url(#svc-g2)" stroke-width="2"/>
+            <path d="M8 17h32" stroke="url(#svc-g2)" stroke-width="2"/>
+            <circle cx="13" cy="13.5" r="1.3" fill="#8ae9ff"/><circle cx="18" cy="13.5" r="1.3" fill="#a78bfa"/>
+            <path d="M15 27l-4 3.5 4 3.5M23 25l-4 11M27 27l4 3.5-4 3.5" stroke="#8ae9ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(5 -3)"/>
+            <defs><linearGradient id="svc-g2" x1="8" y1="10" x2="40" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#4fd9ff"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+          </svg>
+          <h3>Web Development</h3>
+          <p>High-end marketing sites and interactive experiences. Hand-written, performance-obsessed, designed to make people stop scrolling. WebGL, motion and brand-first layouts — sites that look expensive because they're crafted, not templated.</p>
+        </article>
+        <article class="service-card glass glow-card" data-reveal>
+          <svg class="service-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M6 24h6l4-12 6 24 5-18 3 6h12" stroke="url(#svc-g3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M38 14l1.2 2.4 2.4 1.2-2.4 1.2-1.2 2.4-1.2-2.4-2.4-1.2 2.4-1.2z" fill="#eafcff" opacity=".9"/>
+            <defs><linearGradient id="svc-g3" x1="6" y1="12" x2="42" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#4fd9ff"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+          </svg>
+          <h3>Realtime 3D &amp; Motion</h3>
+          <p>Shaders, particles, playable web toys, trailer capture and motion design. The connective tissue between our game tech and the browser.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section id="process" class="section">
+    <div class="container">
+      <p class="eyebrow" data-reveal>Process</p>
+      <h2 class="h2" data-reveal-mask><span class="mask-inner">From first frost to launch.</span></h2>
+
+      <div class="steps-wrap">
+        <svg class="steps-line" viewBox="0 0 1200 8" preserveAspectRatio="none" aria-hidden="true">
+          <path id="steps-path" d="M0 4h1200" stroke="url(#steps-g)" stroke-width="2"/>
+          <defs><linearGradient id="steps-g" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#4fd9ff"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472d0"/></linearGradient></defs>
+        </svg>
+        <ol class="steps" data-reveal-group>
+          <li data-reveal><span class="step-num">01</span><h3>Listen</h3><p>Short brief, sharp questions. We find the one idea worth freezing.</p></li>
+          <li data-reveal><span class="step-num">02</span><h3>Prototype</h3><p>Playable or clickable within weeks, not months. Feel beats specs.</p></li>
+          <li data-reveal><span class="step-num">03</span><h3>Polish</h3><p>The last 10% is the product. VFX, easing, sound, load times.</p></li>
+          <li data-reveal><span class="step-num">04</span><h3>Launch &amp; run</h3><p>Ship, measure, iterate. We stay in the room after release.</p></li>
+        </ol>
+      </div>
+
+      <dl class="stats" data-reveal-group>
+        <div class="stat" data-reveal><dt><span class="stat-num" data-count="3">3</span>+ years</dt><dd>building VHL in UE5</dd></div>
+        <div class="stat" data-reveal><dt><span class="stat-num" data-count="100">100</span>%</dt><dd>in-house tech &amp; art</dd></div>
+        <div class="stat" data-reveal><dt><span class="stat-num" data-count="2">2</span> crafts</dt><dd>games and web, one team</dd></div>
+        <div class="stat" data-reveal><dt><span class="stat-num" id="stat-fps" data-count="60">60</span> fps</dt><dd>this page, on your machine</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="section">
+    <canvas id="mote-canvas-contact" aria-hidden="true"></canvas>
+    <div class="container contact-inner">
+      <p class="eyebrow" data-reveal>Say hello</p>
+      <h2 class="contact-title" data-reveal-mask><span class="mask-inner">Let's build something<br>that <span class="grad">glows</span>.</span></h2>
+      <p class="lead" data-reveal>Games, websites, or something in between — tell us what you're dreaming about. We answer fast; Prague time.</p>
+      <div class="contact-cta" data-reveal>
+        <a class="btn btn-primary btn-lg magnetic" href="mailto:t.jerousek@gmail.com">t.jerousek@gmail.com</a>
+        <button class="btn btn-ghost magnetic" id="copy-email" type="button" data-email="t.jerousek@gmail.com">Copy email</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#hero" aria-label="Back to top — Icebound Interactive">
+        <img src="./assets/img/logo-icebound-mark.svg" alt="" width="44" height="44">
+        <span class="brand-text">Icebound<small>Interactive</small></span>
+      </a>
+      <p>Independent game &amp; web studio, Prague.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="#studio">Studio</a>
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+      <div class="social-row">
+        <a href="https://discord.gg/bbMmG7mY2d" target="_blank" rel="noopener" aria-label="Discord"><img src="./assets/icons/discord.svg" alt="" width="20" height="20"></a>
+        <a href="https://www.twitch.tv/vhlgame" target="_blank" rel="noopener" aria-label="Twitch"><img src="./assets/icons/twitch.svg" alt="" width="20" height="20"></a>
+        <a href="https://x.com/VHLGame" target="_blank" rel="noopener" aria-label="X"><img src="./assets/icons/x.svg" alt="" width="20" height="20"></a>
+        <a href="https://www.tiktok.com/@virtualhockey" target="_blank" rel="noopener" aria-label="TikTok"><img src="./assets/icons/tiktok.svg" alt="" width="20" height="20"></a>
+        <a href="https://www.instagram.com/virtualhockey/" target="_blank" rel="noopener" aria-label="Instagram"><img src="./assets/icons/instagram.svg" alt="" width="20" height="20"></a>
+        <a href="https://www.youtube.com/@davidpameten" target="_blank" rel="noopener" aria-label="YouTube"><img src="./assets/icons/youtube.svg" alt="" width="20" height="20"></a>
+      </div>
+    </nav>
+    <div class="footer-legal">
+      <p>Icebound Interactive s.r.o.<br>
+      IČO: 19890885<br>
+      Kurzova 2222/16, 155 00 Praha 13 – Stodůlky<br>
+      Česká republika</p>
+      <p><a class="text-link" href="mailto:t.jerousek@gmail.com">t.jerousek@gmail.com</a></p>
+      <p>© 2026 Icebound Interactive s.r.o.</p>
+    </div>
+  </div>
+  <div class="container footer-flex">
+    <p>This site is hand-written in-house — no frameworks, no templates.</p>
+    <a class="text-link" href="#hero">Back to top ↑</a>
   </div>
 </footer>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./js/vendor/gsap.min.js"></script>
+<script src="./js/vendor/ScrollTrigger.min.js"></script>
+<script src="./js/vendor/lenis.min.js"></script>
+<script src="./js/particles.js"></script>
+<script src="./js/aurora.js"></script>
+<script src="./js/main.js"></script>
 </body>
 </html>
