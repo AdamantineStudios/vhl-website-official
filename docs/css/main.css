@@ -146,6 +146,40 @@ html { scrollbar-color: var(--aurora-500) var(--bg-1); scrollbar-width: thin; }
   transform: scaleX(0); transform-origin: 0 50%;
 }
 
+/* ---------- Frost cursor ---------- */
+.custom-cursor, .custom-cursor * { cursor: none !important; }
+.cur-dot {
+  position: fixed; left: 0; top: 0; width: 6px; height: 6px; z-index: 99;
+  border-radius: 50%; background: var(--ice-300);
+  box-shadow: 0 0 10px rgba(79, 217, 255, .9);
+  pointer-events: none; opacity: 0;
+  transition: opacity .3s;
+}
+.cur-ring {
+  position: fixed; left: 0; top: 0; width: 34px; height: 34px; z-index: 98;
+  border: 1px solid rgba(138, 233, 255, .5); border-radius: 50%;
+  pointer-events: none; opacity: 0;
+  display: grid; place-items: center;
+  transition: opacity .3s, width .25s var(--ease-out), height .25s var(--ease-out),
+              border-color .25s, background-color .25s;
+  font-family: var(--font-display); font-size: .58rem; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--ice-200);
+}
+.cur-ring.is-act {
+  width: 48px; height: 48px;
+  border-color: rgba(138, 233, 255, .9);
+  background: rgba(79, 217, 255, .07);
+}
+.cur-ring.is-play {
+  width: 58px; height: 58px;
+  border-color: rgba(167, 139, 250, .9);
+  background: rgba(139, 92, 246, .1);
+}
+.cur-ring.is-down {
+  border-color: var(--ice-100);
+  background: rgba(79, 217, 255, .16);
+}
+
 /* ---------- Type utilities ---------- */
 .eyebrow {
   font-family: var(--font-display);
