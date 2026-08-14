@@ -210,6 +210,7 @@ section { scroll-margin-top: calc(var(--nav-h) + 8px); }
 .glow-card { position: relative; overflow: hidden; }
 .glow-card::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
+  border-radius: inherit;
   background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(79, 217, 255, .13), transparent 70%);
   opacity: 0; transition: opacity .4s var(--ease-out);
 }
@@ -513,7 +514,10 @@ section { scroll-margin-top: calc(var(--nav-h) + 8px); }
   gap: 1.25rem;
 }
 .team-card {
-  padding: 1.4rem 1.4rem 1.75rem;
+  /* overflow stays visible so rounded-corner clipping can never eat text
+     (iOS Safari clips along the corner arc at large text sizes) */
+  overflow: visible;
+  padding: 1.4rem 1.4rem 2.1rem;
   transition: transform var(--dur-1) var(--ease-out), box-shadow var(--dur-1), border-color var(--dur-1);
 }
 .team-card:hover { transform: translateY(-4px); box-shadow: var(--glow-violet); }
