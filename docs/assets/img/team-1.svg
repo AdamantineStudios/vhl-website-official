@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Portrait placeholder">
+  <defs>
+    <linearGradient id="tbg1" x1="0" y1="0" x2="400" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0d1730"/>
+      <stop offset="1" stop-color="#03060e"/>
+    </linearGradient>
+    <linearGradient id="tin1" x1="120" y1="180" x2="290" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4fd9ff"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#tbg1)"/>
+  <path d="M60 470 200 80l140 390" stroke="#4fd9ff" stroke-opacity=".14" fill="none"/>
+  <path d="M200 80 132 470M200 80l86 390" stroke="#4fd9ff" stroke-opacity=".08" fill="none"/>
+  <path d="M60 470h280" stroke="#a78bfa" stroke-opacity=".16" fill="none"/>
+  <path d="M200 80l16-30" stroke="#eafcff" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+  <text x="200" y="285" text-anchor="middle" font-family="system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="120" font-weight="700" letter-spacing="-3" fill="url(#tin1)">TJ</text>
+  <g transform="translate(322,428) scale(.9)" opacity=".3">
+    <path d="M30 6 20 16 14 38h12z" fill="#4fd9ff"/>
+    <path d="M30 6 26 38h12z" fill="#4fd9ff"/>
+    <path d="M30 6 38 38h12l-6-18z" fill="#a78bfa"/>
+  </g>
+</svg>
