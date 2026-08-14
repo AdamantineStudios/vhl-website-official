@@ -776,6 +776,29 @@ section { scroll-margin-top: calc(var(--nav-h) + 8px); }
   padding: .35em 1em;
 }
 
+/* ---------- Manifesto ---------- */
+.manifesto {
+  min-height: 82svh;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  gap: .15em;
+  padding-block: var(--section-pad);
+  text-align: center;
+}
+.mani-line {
+  position: relative;
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(2.4rem, 7.5vw, 6.25rem);
+  line-height: 1.08; letter-spacing: -.02em;
+  white-space: nowrap;
+}
+.mani-base { color: rgba(196, 214, 240, .12); }
+.mani-fill {
+  position: absolute; inset: 0;
+  background: var(--grad-text);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+}
+
 /* ---------- Services ---------- */
 .services-grid {
   display: grid; grid-template-columns: repeat(3, 1fr);

@@ -409,6 +409,17 @@
       scrollTrigger: { trigger: '.studio-card', start: 'top bottom', end: 'bottom top', scrub: true }
     });
 
+    /* Manifesto: gradient freezes into the letters on scroll */
+    document.querySelectorAll('.mani-fill').forEach(function (fill) {
+      gsap.fromTo(fill,
+        { clipPath: 'inset(-10% 100% -10% 0)' },
+        {
+          clipPath: 'inset(-10% 0% -10% 0)',
+          ease: 'none',
+          scrollTrigger: { trigger: fill.closest('.mani-line'), start: 'top 82%', end: 'top 38%', scrub: true }
+        });
+    });
+
     /* Process line draws itself */
     var path = document.getElementById('steps-path');
     if (path) {
